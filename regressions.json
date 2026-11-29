@@ -1,1 +1,1 @@
-{"regressions": []}
+{"regressions": [["mass_univariate._utils.BenchMarkTFCE.peakmem_tfce(10, (60, 60, 60), 3.0)", "graphs/arch-x86_64/branch-main/cpu-Intel(R) Xeon(R) 6975P-C/joblib-1.5.0/machine-fv-az1113-357/matplotlib-3.8.0/nibabel-5.2.0/num_cpu-4/numpy-1.26.0/os-Linux 7.0.0-1018-aws/pandas-2.3.0/plotly-6.1.1/python-3.11/ram-16464265216/scikit-learn-1.6.0/scipy-1.12.0/mass_univariate._utils.BenchMarkTFCE.peakmem_tfce.json", {}, 3, 317894656.0, 300896256.0, [[36969, 38651, 300896256.0, 317894656.0]]]]}
