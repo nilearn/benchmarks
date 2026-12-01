@@ -1,6 +1,6 @@
 {
     "glm.first_level.first_level.BenchMarkFirstLevelModel.peakmem_glm_fit": {
-        "code": "class BenchMarkFirstLevelModel:\n    def peakmem_glm_fit(self, n_timepoints_n_runs, minimize_memory):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(n_timepoints_n_runs, minimize_memory)\n\nclass BaseBenchMarkFLM:\n    def setup(\n        self,\n        minimize_memory,\n        memory=None,\n        shape=(64, 64, 64),\n        length_n_runs=(100, 1),\n    ):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        (length, n_runs) = length_n_runs\n    \n        shape = (100, 115, 85)\n    \n        affine = np.asarray(\n            [\n                [-3.0, -0.0, 0.0, -98.0],\n                [-0.0, 3.0, -0.0, -134.0],\n                [0.0, 0.0, 3.0, -72.0],\n                [0.0, 0.0, 0.0, 1.0],\n            ]\n        )\n    \n        rank = 3\n    \n        rng = _rng()\n    \n        self.fmri_data = []\n        self.design_matrices = []\n        for _ in range(n_runs):\n            img, mask = generate_fake_fmri(\n                shape=shape,\n                length=length,\n                affine=affine,\n            )\n    \n            self.mask = mask\n            self.fmri_data.append(img)\n    \n            columns = rng.choice(\n                list(string.ascii_lowercase), size=rank, replace=False\n            )\n            self.design_matrices.append(\n                pd.DataFrame(\n                    rng.standard_normal((length, rank)), columns=columns\n                )\n            )",
+        "code": "class BenchMarkFirstLevelModel:\n    def peakmem_glm_fit(self, length_n_runs, minimize_memory):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(length_n_runs, minimize_memory)\n\n    def setup(self, length_n_runs, minimize_memory):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        length, n_runs = length_n_runs\n        self._generate_data(length=length, n_runs=n_runs)",
         "name": "glm.first_level.first_level.BenchMarkFirstLevelModel.peakmem_glm_fit",
         "param_names": [
             "length_n_runs",
@@ -19,10 +19,10 @@
         "timeout": 2400,
         "type": "peakmemory",
         "unit": "bytes",
-        "version": "c817fba110514534c0fd6aa200b3a076b052da6791ff1a894734d51f0739c5be"
+        "version": "eb45901df749a0ec416a7a6b0e8d14c5600bb3d862773195ef9abae2f8274962"
     },
     "glm.first_level.first_level.BenchMarkFirstLevelModel.time_glm_fit": {
-        "code": "class BenchMarkFirstLevelModel:\n    def time_glm_fit(self, n_timepoints_n_runs, minimize_memory):\n        \"\"\"Time FirstLevelModel on large data.\"\"\"\n        self._fit(n_timepoints_n_runs, minimize_memory)\n\nclass BaseBenchMarkFLM:\n    def setup(\n        self,\n        minimize_memory,\n        memory=None,\n        shape=(64, 64, 64),\n        length_n_runs=(100, 1),\n    ):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        (length, n_runs) = length_n_runs\n    \n        shape = (100, 115, 85)\n    \n        affine = np.asarray(\n            [\n                [-3.0, -0.0, 0.0, -98.0],\n                [-0.0, 3.0, -0.0, -134.0],\n                [0.0, 0.0, 3.0, -72.0],\n                [0.0, 0.0, 0.0, 1.0],\n            ]\n        )\n    \n        rank = 3\n    \n        rng = _rng()\n    \n        self.fmri_data = []\n        self.design_matrices = []\n        for _ in range(n_runs):\n            img, mask = generate_fake_fmri(\n                shape=shape,\n                length=length,\n                affine=affine,\n            )\n    \n            self.mask = mask\n            self.fmri_data.append(img)\n    \n            columns = rng.choice(\n                list(string.ascii_lowercase), size=rank, replace=False\n            )\n            self.design_matrices.append(\n                pd.DataFrame(\n                    rng.standard_normal((length, rank)), columns=columns\n                )\n            )",
+        "code": "class BenchMarkFirstLevelModel:\n    def time_glm_fit(self, length_n_runs, minimize_memory):\n        \"\"\"Time FirstLevelModel on large data.\"\"\"\n        self._fit(length_n_runs, minimize_memory)\n\n    def setup(self, length_n_runs, minimize_memory):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        length, n_runs = length_n_runs\n        self._generate_data(length=length, n_runs=n_runs)",
         "min_run_count": 2,
         "name": "glm.first_level.first_level.BenchMarkFirstLevelModel.time_glm_fit",
         "number": 0,
@@ -46,11 +46,11 @@
         "timeout": 2400,
         "type": "time",
         "unit": "seconds",
-        "version": "f1953199e01ad657e813534e1f87468f52bf41a36845f30d3b46ddb560da5041",
+        "version": "3edcc468627f6080c053eb314e9324fc631197ea866f69a1178b0ed2d4747941",
         "warmup_time": -1
     },
     "glm.first_level.first_level.BenchMarkFirstLevelModelReport.peakmem_glm_report": {
-        "code": "class BenchMarkFirstLevelModelReport:\n    def peakmem_glm_report(self, memory):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(memory)\n\nclass BaseBenchMarkFLM:\n    def setup(\n        self,\n        minimize_memory,\n        memory=None,\n        shape=(64, 64, 64),\n        length_n_runs=(100, 1),\n    ):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        (length, n_runs) = length_n_runs\n    \n        shape = (100, 115, 85)\n    \n        affine = np.asarray(\n            [\n                [-3.0, -0.0, 0.0, -98.0],\n                [-0.0, 3.0, -0.0, -134.0],\n                [0.0, 0.0, 3.0, -72.0],\n                [0.0, 0.0, 0.0, 1.0],\n            ]\n        )\n    \n        rank = 3\n    \n        rng = _rng()\n    \n        self.fmri_data = []\n        self.design_matrices = []\n        for _ in range(n_runs):\n            img, mask = generate_fake_fmri(\n                shape=shape,\n                length=length,\n                affine=affine,\n            )\n    \n            self.mask = mask\n            self.fmri_data.append(img)\n    \n            columns = rng.choice(\n                list(string.ascii_lowercase), size=rank, replace=False\n            )\n            self.design_matrices.append(\n                pd.DataFrame(\n                    rng.standard_normal((length, rank)), columns=columns\n                )\n            )",
+        "code": "class BenchMarkFirstLevelModelReport:\n    def peakmem_glm_report(self, memory):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(memory)\n\n    def setup(self, memory):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        self._generate_data()",
         "name": "glm.first_level.first_level.BenchMarkFirstLevelModelReport.peakmem_glm_report",
         "param_names": [
             "m"
@@ -64,10 +64,10 @@
         "timeout": 2400,
         "type": "peakmemory",
         "unit": "bytes",
-        "version": "27a993b124779d2698c04038c63d5b3f3f6fa40a561bd547843d27c019ba37f2"
+        "version": "54418b433050e2d34040b0faffb2fff7ddecc2851c0e9c8d9e9809c5ecffdbd5"
     },
     "glm.first_level.first_level.BenchMarkFirstLevelModelReport.time_glm_report": {
-        "code": "class BenchMarkFirstLevelModelReport:\n    def time_glm_report(self, memory):\n        \"\"\"Time FirstLevelModel on large data.\"\"\"\n        self._fit(memory)\n\nclass BaseBenchMarkFLM:\n    def setup(\n        self,\n        minimize_memory,\n        memory=None,\n        shape=(64, 64, 64),\n        length_n_runs=(100, 1),\n    ):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        (length, n_runs) = length_n_runs\n    \n        shape = (100, 115, 85)\n    \n        affine = np.asarray(\n            [\n                [-3.0, -0.0, 0.0, -98.0],\n                [-0.0, 3.0, -0.0, -134.0],\n                [0.0, 0.0, 3.0, -72.0],\n                [0.0, 0.0, 0.0, 1.0],\n            ]\n        )\n    \n        rank = 3\n    \n        rng = _rng()\n    \n        self.fmri_data = []\n        self.design_matrices = []\n        for _ in range(n_runs):\n            img, mask = generate_fake_fmri(\n                shape=shape,\n                length=length,\n                affine=affine,\n            )\n    \n            self.mask = mask\n            self.fmri_data.append(img)\n    \n            columns = rng.choice(\n                list(string.ascii_lowercase), size=rank, replace=False\n            )\n            self.design_matrices.append(\n                pd.DataFrame(\n                    rng.standard_normal((length, rank)), columns=columns\n                )\n            )",
+        "code": "class BenchMarkFirstLevelModelReport:\n    def time_glm_report(self, memory):\n        \"\"\"Time FirstLevelModel on large data.\"\"\"\n        self._fit(memory)\n\n    def setup(self, memory):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        self._generate_data()",
         "min_run_count": 2,
         "name": "glm.first_level.first_level.BenchMarkFirstLevelModelReport.time_glm_report",
         "number": 0,
@@ -86,11 +86,11 @@
         "timeout": 2400,
         "type": "time",
         "unit": "seconds",
-        "version": "fbd33a7d47945445914202cab8e30109283320e8ed2195efdb853b4934b0fb11",
+        "version": "adfae0275e1082fcbc5fb4b559ae507222beb41cea69b603af399da1ad0c0883",
         "warmup_time": -1
     },
     "glm.io.BenchMarkFirstLevelModelSave.peakmem_glm_save": {
-        "code": "class BenchMarkFirstLevelModelSave:\n    def peakmem_glm_save(self, memory, n_runs):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(memory, n_runs)\n\n    def setup(self, memory, n_runs):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        super().setup(memory, n_runs)\n    \n        # save_glm_to_bids is permanently moving to nilearn.glm.io in\n        # nilearn 0.15.0: nilearn.interfaces.bids.save_glm_to_bids (its\n        # current, deprecated, location) will be removed then. Import\n        # locally so that benchmarking versions on either side of that\n        # move only fails this benchmark instead of the whole module.\n        try:\n            from nilearn.interfaces.bids import save_glm_to_bids\n        except ImportError:\n            from nilearn.glm.io import save_glm_to_bids\n    \n        self.save_glm_to_bids = save_glm_to_bids",
+        "code": "class BenchMarkFirstLevelModelSave:\n    def peakmem_glm_save(self, memory, n_runs):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(memory, n_runs)\n\n    def setup(self, memory, n_runs):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        self._generate_data(n_runs=n_runs)\n    \n        # save_glm_to_bids is permanently moving to nilearn.glm.io in\n        # nilearn 0.15.0: nilearn.interfaces.bids.save_glm_to_bids (its\n        # current, deprecated, location) will be removed then. Import\n        # locally so that benchmarking versions on either side of that\n        # move only fails this benchmark instead of the whole module.\n        try:\n            from nilearn.interfaces.bids import save_glm_to_bids\n        except ImportError:\n            from nilearn.glm.io import save_glm_to_bids\n    \n        self.save_glm_to_bids = save_glm_to_bids",
         "name": "glm.io.BenchMarkFirstLevelModelSave.peakmem_glm_save",
         "param_names": [
             "memory",
@@ -109,10 +109,10 @@
         "timeout": 2400,
         "type": "peakmemory",
         "unit": "bytes",
-        "version": "8e40d15c98171a3646f650473b95f4e1b9f68e3a361da5204f19e7747cc534d0"
+        "version": "f28ebe0253fe885ce4cc7a9ad3ab2ea8772bef50941bc947a5772435aed0182f"
     },
     "glm.io.BenchMarkFirstLevelModelSave.time_glm_save": {
-        "code": "class BenchMarkFirstLevelModelSave:\n    def time_glm_save(self, memory, n_runs):\n        \"\"\"Time FirstLevelModel on large data.\"\"\"\n        self._fit(memory, n_runs)\n\n    def setup(self, memory, n_runs):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        super().setup(memory, n_runs)\n    \n        # save_glm_to_bids is permanently moving to nilearn.glm.io in\n        # nilearn 0.15.0: nilearn.interfaces.bids.save_glm_to_bids (its\n        # current, deprecated, location) will be removed then. Import\n        # locally so that benchmarking versions on either side of that\n        # move only fails this benchmark instead of the whole module.\n        try:\n            from nilearn.interfaces.bids import save_glm_to_bids\n        except ImportError:\n            from nilearn.glm.io import save_glm_to_bids\n    \n        self.save_glm_to_bids = save_glm_to_bids",
+        "code": "class BenchMarkFirstLevelModelSave:\n    def time_glm_save(self, memory, n_runs):\n        \"\"\"Time FirstLevelModel on large data.\"\"\"\n        self._fit(memory, n_runs)\n\n    def setup(self, memory, n_runs):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        self._generate_data(n_runs=n_runs)\n    \n        # save_glm_to_bids is permanently moving to nilearn.glm.io in\n        # nilearn 0.15.0: nilearn.interfaces.bids.save_glm_to_bids (its\n        # current, deprecated, location) will be removed then. Import\n        # locally so that benchmarking versions on either side of that\n        # move only fails this benchmark instead of the whole module.\n        try:\n            from nilearn.interfaces.bids import save_glm_to_bids\n        except ImportError:\n            from nilearn.glm.io import save_glm_to_bids\n    \n        self.save_glm_to_bids = save_glm_to_bids",
         "min_run_count": 2,
         "name": "glm.io.BenchMarkFirstLevelModelSave.time_glm_save",
         "number": 0,
@@ -136,7 +136,7 @@
         "timeout": 2400,
         "type": "time",
         "unit": "seconds",
-        "version": "826f0344ec5ab30b1b1c8227366c53608571df428eac5e7eec4dea32aa2e63c8",
+        "version": "4e2a3bb46b2a6c550f6f3bf53f9a6d2cffb34dcc2270fe2c5956c9491b48a6bf",
         "warmup_time": -1
     },
     "image.image.CompareLoad.peakmem_image_load_compare": {
