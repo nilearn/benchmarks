@@ -1,4 +1,88 @@
 {
+    "connectome.connectivity_matrices.ConnectivityMeasureBenchmark.peakmem_connectivity_measure_fit_transform": {
+        "code": "class ConnectivityMeasureBenchmark:\n    def peakmem_connectivity_measure_fit_transform(\n        self,\n        n_subjects,\n        n_features,\n        n_samples,\n        kind,\n        cov_estimator,\n        fit_transform,\n    ):\n        \"\"\"Measure peak memory for ConnectivityMeasure.\"\"\"\n        self._run(kind, cov_estimator, fit_transform)\n\n    def setup(\n        self,\n        n_subjects,\n        n_features,\n        n_samples,\n        kind,\n        cov_estimator,\n        fit_transform,\n    ):\n        \"\"\"Generate signals and confounds.\"\"\"\n        self.signals = _signals(n_subjects, n_features, n_samples)\n        # confounds are regressed out of the vectorized connectivities\n        # so they must have one row per subject\n        self.confounds = _rng().standard_normal((n_subjects, N_CONFOUNDS))",
+        "name": "connectome.connectivity_matrices.ConnectivityMeasureBenchmark.peakmem_connectivity_measure_fit_transform",
+        "param_names": [
+            "n_subjects",
+            "n_features",
+            "n_samples",
+            "kind",
+            "cov_estimator",
+            "fit_transform"
+        ],
+        "params": [
+            [
+                "100"
+            ],
+            [
+                "100"
+            ],
+            [
+                "200"
+            ],
+            [
+                "'covariance'",
+                "'correlation'",
+                "'tangent'"
+            ],
+            [
+                "'empirical'",
+                "'ledoit_wolf'"
+            ],
+            [
+                "True",
+                "False"
+            ]
+        ],
+        "type": "peakmemory",
+        "unit": "bytes",
+        "version": "d77fed7250815d92634000ec591b6a849b663d2bf2b21013284a67f22a811627"
+    },
+    "connectome.connectivity_matrices.ConnectivityMeasureBenchmark.time_connectivity_measure_fit_transform": {
+        "code": "class ConnectivityMeasureBenchmark:\n    def time_connectivity_measure_fit_transform(\n        self,\n        n_subjects,\n        n_features,\n        n_samples,\n        kind,\n        cov_estimator,\n        fit_transform,\n    ):\n        \"\"\"Time ConnectivityMeasure.\"\"\"\n        self._run(kind, cov_estimator, fit_transform)\n\n    def setup(\n        self,\n        n_subjects,\n        n_features,\n        n_samples,\n        kind,\n        cov_estimator,\n        fit_transform,\n    ):\n        \"\"\"Generate signals and confounds.\"\"\"\n        self.signals = _signals(n_subjects, n_features, n_samples)\n        # confounds are regressed out of the vectorized connectivities\n        # so they must have one row per subject\n        self.confounds = _rng().standard_normal((n_subjects, N_CONFOUNDS))",
+        "min_run_count": 2,
+        "name": "connectome.connectivity_matrices.ConnectivityMeasureBenchmark.time_connectivity_measure_fit_transform",
+        "number": 0,
+        "param_names": [
+            "n_subjects",
+            "n_features",
+            "n_samples",
+            "kind",
+            "cov_estimator",
+            "fit_transform"
+        ],
+        "params": [
+            [
+                "100"
+            ],
+            [
+                "100"
+            ],
+            [
+                "200"
+            ],
+            [
+                "'covariance'",
+                "'correlation'",
+                "'tangent'"
+            ],
+            [
+                "'empirical'",
+                "'ledoit_wolf'"
+            ],
+            [
+                "True",
+                "False"
+            ]
+        ],
+        "repeat": 0,
+        "rounds": 2,
+        "sample_time": 0.01,
+        "type": "time",
+        "unit": "seconds",
+        "version": "631365e5134bea66bb07bd6cc946aeb06dbb0d35dd3057307b5b0cdf6001df53",
+        "warmup_time": -1
+    },
     "glm.first_level.first_level.BenchMarkFirstLevelModel.peakmem_glm_fit": {
         "code": "class BenchMarkFirstLevelModel:\n    def peakmem_glm_fit(self, length_n_runs, minimize_memory):\n        \"\"\"Measure peak memory for FirstLevelModel on large data.\"\"\"\n        self._fit(length_n_runs, minimize_memory)\n\n    def setup(self, length_n_runs, minimize_memory):\n        \"\"\"Set up for all benchmarks.\"\"\"\n        length, n_runs = length_n_runs\n        self._generate_data(length=length, n_runs=n_runs)",
         "name": "glm.first_level.first_level.BenchMarkFirstLevelModel.peakmem_glm_fit",
